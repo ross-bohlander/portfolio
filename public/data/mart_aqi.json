@@ -1,7 +1,7 @@
 [
   {
     "parameter": "no2",
-    "aqi_value": 5.0
+    "aqi_value": 16.0
   },
   {
     "parameter": "o3",
@@ -9,14 +9,14 @@
   },
   {
     "parameter": "pm10",
-    "aqi_value": 4.0
+    "aqi_value": 17.0
   },
   {
     "parameter": "pm25",
-    "aqi_value": 19.0
+    "aqi_value": 55.0
   },
   {
     "parameter": "so2",
-    "aqi_value": 0.0
+    "aqi_value": 1.0
   }
 ]
