@@ -2,8 +2,18 @@
 Fetch daily par-yield-curve rates from Treasury.gov and land them in BigQuery.
 
 Source: https://home.treasury.gov/resource-center/data-chart-center/interest-rates
-The feed returns one XML document per calendar year (Atom/OData), with one
-<entry> per business day and one field per maturity (BC_1MONTH .. BC_30YEAR).
+In December 2026 Treasury moved home.treasury.gov to static hosting and retired
+the dynamic `pages/xml?data=...&field_tdr_date_value=YYYY` feed (it now 404s).
+The same data is published as static archive files, listed in a manifest:
+
+  /api/rates/manifest.json
+  .../daily-treasury-rate-archives/par-yield-curve-rates-1990-2023.xml  (ranges)
+  .../daily-treasury-rate-archives/par-yield-curve-rates-2026.xml       (single years)
+
+Each file is the same Atom/OData XML as the old feed, with one <entry> per
+business day and one field per maturity (BC_1MONTH .. BC_30YEAR). We read the
+manifest rather than hard-coding file names so we keep working if Treasury
+rolls recent years into a new range file.
 
 Every run re-fetches the full history (--start-year through the current year)
 and does a single WRITE_TRUNCATE load into the raw table. The full dataset is
@@ -15,13 +25,18 @@ a MERGE) doesn't require a GCP billing account to be attached to the project.
 
 import argparse
 import json
+import re
 import xml.etree.ElementTree as ET
 from datetime import date, datetime
 from pathlib import Path
 
 import requests
 
-FEED_URL = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml"
+BASE_URL = "https://home.treasury.gov"
+MANIFEST_URL = f"{BASE_URL}/api/rates/manifest.json"
+# par-yield-curve-rates-2026.xml or par-yield-curve-rates-1990-2023.xml
+ARCHIVE_RE = re.compile(r"/par-yield-curve-rates-(\d{4})(?:-(\d{4}))?\.xml$")
+TIMEOUT = 120
 
 NS = {
     "atom": "http://www.w3.org/2005/Atom",
@@ -59,8 +74,45 @@ def _raw_schema():
     ]
 
 
-def fetch_year(year: int) -> list[dict]:
-    resp = requests.get(FEED_URL, params={"data": "daily_treasury_yield_curve", "field_tdr_date_value": year}, timeout=30)
+def list_archive_files(start_year: int, end_year: int) -> list[str]:
+    """Pick the fewest manifest archive files that cover start_year..end_year.
+
+    Greedy: repeatedly take the file covering the most still-needed years,
+    preferring the narrower file on ties (so --start-year 2020 grabs
+    2020-2023 rather than the 11 MB 1990-2023 file).
+    """
+    resp = requests.get(MANIFEST_URL, timeout=TIMEOUT)
+    resp.raise_for_status()
+
+    files: list[tuple[set[int], str]] = []
+    for artifact in resp.json().get("artifacts", []):
+        m = ARCHIVE_RE.search(artifact.get("path", ""))
+        if m:
+            first = int(m.group(1))
+            last = int(m.group(2) or m.group(1))
+            files.append((set(range(first, last + 1)), artifact["path"]))
+
+    needed = set(range(start_year, end_year + 1))
+    chosen: list[tuple[int, str]] = []
+    while needed:
+        best = max(files, key=lambda f: (len(f[0] & needed), -len(f[0])), default=None)
+        if best is None or not best[0] & needed:
+            break
+        chosen.append((min(best[0]), best[1]))
+        needed -= best[0]
+
+    # Early January the current year may not be published yet; anything else
+    # missing means the manifest layout changed and we should fail loudly.
+    if needed - {date.today().year}:
+        raise RuntimeError(f"No Treasury archive file in {MANIFEST_URL} covers years {sorted(needed)}")
+    if needed:
+        print(f"No archive file for {date.today().year} yet; skipping it")
+
+    return [path for _, path in sorted(chosen)]
+
+
+def fetch_file(path: str) -> list[dict]:
+    resp = requests.get(BASE_URL + path, timeout=TIMEOUT)
     resp.raise_for_status()
     root = ET.fromstring(resp.content)
 
@@ -85,12 +137,15 @@ def fetch_year(year: int) -> list[dict]:
 
 
 def fetch_years(start_year: int, end_year: int) -> list[dict]:
-    all_rows: list[dict] = []
-    for year in range(start_year, end_year + 1):
-        year_rows = fetch_year(year)
-        print(f"Fetched {len(year_rows)} observations for {year}")
-        all_rows.extend(year_rows)
-    return all_rows
+    # Keyed by date so overlapping archive files can't produce duplicate rows.
+    by_date: dict[str, dict] = {}
+    for path in list_archive_files(start_year, end_year):
+        file_rows = fetch_file(path)
+        print(f"Fetched {len(file_rows)} observations from {path.rsplit('/', 1)[-1]}")
+        for row in file_rows:
+            if start_year <= int(row["curve_date"][:4]) <= end_year:
+                by_date[row["curve_date"]] = row
+    return [by_date[d] for d in sorted(by_date)]
 
 
 def load_to_bigquery(rows: list[dict], project: str, dataset: str) -> None:
