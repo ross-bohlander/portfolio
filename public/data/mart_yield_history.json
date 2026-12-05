@@ -38022,6 +38022,12 @@
     "yield_pct": 4.29
   },
   {
+    "curve_date": "2026-12-04",
+    "maturity_label": "1M",
+    "maturity_months": 1,
+    "yield_pct": 4.28
+  },
+  {
     "curve_date": "2018-10-16",
     "maturity_label": "2M",
     "maturity_months": 2,
@@ -50212,6 +50218,12 @@
     "maturity_label": "2M",
     "maturity_months": 2,
     "yield_pct": 4.35
+  },
+  {
+    "curve_date": "2026-12-04",
+    "maturity_label": "2M",
+    "maturity_months": 2,
+    "yield_pct": 4.34
   },
   {
     "curve_date": "1990-01-02",
@@ -105612,6 +105624,12 @@
     "yield_pct": 4.34
   },
   {
+    "curve_date": "2026-12-04",
+    "maturity_label": "3M",
+    "maturity_months": 3,
+    "yield_pct": 4.34
+  },
+  {
     "curve_date": "2022-10-19",
     "maturity_label": "4M",
     "maturity_months": 4,
@@ -111790,6 +111808,12 @@
     "maturity_label": "4M",
     "maturity_months": 4,
     "yield_pct": 4.45
+  },
+  {
+    "curve_date": "2026-12-04",
+    "maturity_label": "4M",
+    "maturity_months": 4,
+    "yield_pct": 4.44
   },
   {
     "curve_date": "1990-01-02",
@@ -167208,6 +167232,12 @@
     "yield_pct": 4.52
   },
   {
+    "curve_date": "2026-12-04",
+    "maturity_label": "6M",
+    "maturity_months": 6,
+    "yield_pct": 4.51
+  },
+  {
     "curve_date": "1990-01-02",
     "maturity_label": "1Y",
     "maturity_months": 12,
@@ -222622,6 +222652,12 @@
     "maturity_label": "1Y",
     "maturity_months": 12,
     "yield_pct": 4.71
+  },
+  {
+    "curve_date": "2026-12-04",
+    "maturity_label": "1Y",
+    "maturity_months": 12,
+    "yield_pct": 4.67
   },
   {
     "curve_date": "1990-01-02",
@@ -278040,6 +278076,12 @@
     "yield_pct": 4.86
   },
   {
+    "curve_date": "2026-12-04",
+    "maturity_label": "2Y",
+    "maturity_months": 24,
+    "yield_pct": 4.79
+  },
+  {
     "curve_date": "1990-01-02",
     "maturity_label": "3Y",
     "maturity_months": 36,
@@ -333456,6 +333498,12 @@
     "yield_pct": 4.89
   },
   {
+    "curve_date": "2026-12-04",
+    "maturity_label": "3Y",
+    "maturity_months": 36,
+    "yield_pct": 4.81
+  },
+  {
     "curve_date": "1990-01-02",
     "maturity_label": "5Y",
     "maturity_months": 60,
@@ -388870,6 +388918,12 @@
     "maturity_label": "5Y",
     "maturity_months": 60,
     "yield_pct": 4.92
+  },
+  {
+    "curve_date": "2026-12-04",
+    "maturity_label": "5Y",
+    "maturity_months": 60,
+    "yield_pct": 4.85
   },
   {
     "curve_date": "1990-01-02",
@@ -444288,6 +444342,12 @@
     "yield_pct": 4.99
   },
   {
+    "curve_date": "2026-12-04",
+    "maturity_label": "7Y",
+    "maturity_months": 84,
+    "yield_pct": 4.91
+  },
+  {
     "curve_date": "1990-01-02",
     "maturity_label": "10Y",
     "maturity_months": 120,
@@ -499704,6 +499764,12 @@
     "yield_pct": 5.08
   },
   {
+    "curve_date": "2026-12-04",
+    "maturity_label": "10Y",
+    "maturity_months": 120,
+    "yield_pct": 5.01
+  },
+  {
     "curve_date": "1993-10-01",
     "maturity_label": "20Y",
     "maturity_months": 240,
@@ -549486,6 +549552,12 @@
     "yield_pct": 5.47
   },
   {
+    "curve_date": "2026-12-04",
+    "maturity_label": "20Y",
+    "maturity_months": 240,
+    "yield_pct": 5.42
+  },
+  {
     "curve_date": "1990-01-02",
     "maturity_label": "30Y",
     "maturity_months": 360,
@@ -598936,5 +599008,11 @@
     "maturity_label": "30Y",
     "maturity_months": 360,
     "yield_pct": 5.42
+  },
+  {
+    "curve_date": "2026-12-04",
+    "maturity_label": "30Y",
+    "maturity_months": 360,
+    "yield_pct": 5.37
   }
 ]
