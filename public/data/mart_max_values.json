@@ -1,17 +1,17 @@
 [
   {
     "parameter": "pm10",
-    "max_value": 16.0,
+    "max_value": 14.0,
     "alt_value": null
   },
   {
     "parameter": "pm25",
-    "max_value": 10.6,
+    "max_value": 9.5,
     "alt_value": null
   },
   {
     "parameter": "no2",
-    "max_value": 14.0,
+    "max_value": 17.0,
     "alt_value": null
   },
   {
