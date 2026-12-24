@@ -1,1 +1,5 @@
-<div echarts class="chart-wrapper" [style.height.px]="chartHeight()" [options]="initOptions" [merge]="chartOption()"></div>
+<!-- The scroll box is separate from the chart: ECharts sizes itself to its own element, so a
+     max-height there squashed every row into the visible area. -->
+<div class="scroll-box" tabindex="0" role="region" aria-label="Nationality breakdown">
+  <div echarts [style.height.px]="chartHeight()" [options]="initOptions" [merge]="chartOption()"></div>
+</div>

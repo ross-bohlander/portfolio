@@ -1,6 +1,4 @@
-.chart-wrapper {
-  position: relative;
-  width: 100%;
+.scroll-box {
   max-height: 500px;
-  overflow-y: auto;
+  overflow: hidden auto;
 }
