@@ -7,7 +7,8 @@
       <mat-card-content>
         @for (link of links; track link.label) {
           <div class="contact-row">
-            <a class="contact-link" [href]="link.href" target="_blank" rel="noopener">
+            <!-- mailto: in a new tab leaves a blank tab behind. -->
+            <a class="contact-link" [href]="link.href" [attr.target]="link.copy ? null : '_blank'" rel="noopener">
               <mat-icon class="lead">{{ link.icon }}</mat-icon>
               <span class="meta">
                 <span class="name">{{ link.name }}</span>
@@ -27,7 +28,7 @@
         }
 
         @if (status() === 'success') {
-          <p class="form-success">
+          <p class="form-success" role="status">
             <mat-icon>check_circle</mat-icon>
             Thanks — I'll get back to you soon.
           </p>
@@ -58,12 +59,12 @@
             </mat-form-field>
 
             @if (status() === 'error') {
-              <p class="form-error">Something went wrong — try again, or email me directly.</p>
+              <p class="form-error" role="alert">Something went wrong — try again, or email me directly.</p>
             }
 
             <button mat-flat-button type="submit" [disabled]="status() === 'submitting'">
               @if (status() === 'submitting') {
-                <mat-spinner diameter="20" />
+                <mat-spinner diameter="20" aria-label="Sending" />
               } @else {
                 Send message
               }

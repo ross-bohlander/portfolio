@@ -1,3 +1,5 @@
+import { AqiMeta } from '../models/aqi.model';
+
 // Shared "freshness" formatting for anything driven by the pipeline's
 // mart_*_meta.json `generated_at` — keeps Home and the dashboards in sync.
 export function relativeTime(iso: string, now: Date = new Date()): string {
@@ -10,9 +12,15 @@ export function relativeTime(iso: string, now: Date = new Date()): string {
   return `${Math.round(hrs / 24)}d ago`;
 }
 
-// The OpenAQ ingest job always targets the prior calendar day's window
-// (see pipeline/openaq/openaq_ingest.py), so a reading's effective date is
-// always one day behind the pipeline's generated_at.
+// The day an AQI reading covers. Exports from before reading_date existed always targeted the
+// UTC day before generated_at (see pipeline/openaq/openaq_ingest.py), so fall back to that.
+export function aqiReadingDate(meta: AqiMeta): Date {
+  const day =
+    meta.reading_date ?? new Date(new Date(meta.generated_at).getTime() - 86400000).toISOString().slice(0, 10);
+  const [year, month, date] = day.split('-').map(Number);
+  return new Date(year, month - 1, date);
+}
+
 export function relativeDayLabel(readingDate: Date, now: Date = new Date()): string {
   const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
   const diffDays = Math.round((startOfDay(now).getTime() - startOfDay(readingDate).getTime()) / 86400000);

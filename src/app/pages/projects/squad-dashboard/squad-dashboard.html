@@ -1,3 +1,7 @@
+@if (failed()) {
+  <p class="data-error" role="alert">Some squad data couldn't be loaded. Refresh to try again.</p>
+}
+
 <section class="insights">
   <mat-card appearance="outlined" class="chart-card">
     <mat-card-content>
@@ -28,7 +32,10 @@
   <h2>Board Compliance</h2>
   <mat-card appearance="outlined">
     <mat-card-content>
-      <app-compliance-panel [violations]="complianceViolations()" />
+      <!-- "No violations" is only true once the data has actually loaded. -->
+      @if (compliance().status === 'ready') {
+        <app-compliance-panel [violations]="compliance().value" />
+      }
     </mat-card-content>
   </mat-card>
 </section>

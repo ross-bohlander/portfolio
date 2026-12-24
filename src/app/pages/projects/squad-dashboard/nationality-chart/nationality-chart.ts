@@ -23,6 +23,7 @@ export class NationalityChart {
     const sorted = [...this.data()].sort((a, b) => b.count - a.count);
 
     return {
+      aria: { enabled: true },
       title: { text: 'Nationality Breakdown', left: 'center', textStyle: { fontSize: 13 } },
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
       grid: { left: 60, right: 24, top: 40, bottom: 30 },

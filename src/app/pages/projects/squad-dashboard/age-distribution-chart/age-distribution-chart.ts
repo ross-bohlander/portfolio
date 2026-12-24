@@ -39,6 +39,7 @@ export class AgeDistributionChart {
     );
 
     return {
+      aria: { enabled: true },
       title: { text: 'Age Distribution: Squad vs First Team', left: 'center', textStyle: { fontSize: 13 } },
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
       legend: { bottom: 0, textStyle: { fontSize: 11 } },

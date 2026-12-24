@@ -6,6 +6,8 @@
     </span>
   </div>
   <p class="driven-by">Driven by {{ mainPollutantLabel() }} · {{ sampleLabel() }}</p>
+} @else if (loading()) {
+  <p class="loading">Loading the latest AQI…</p>
 } @else {
-  <p class="loading">Loading today's AQI…</p>
+  <p class="loading">The latest AQI reading isn't available right now.</p>
 }

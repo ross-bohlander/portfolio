@@ -1,7 +1,9 @@
 <section class="insights">
   <div class="aqi-card">
-    <app-aqi-summary [daily]="daily()" [meta]="meta()" />
-    <app-aqi-chart [pollutantAqi]="pollutantAqi()" [maxValues]="maxValues()" />
+    <app-aqi-summary [daily]="daily()" [meta]="meta()" [loading]="dailyLoading()" />
+    @if (pollutantAqi().length) {
+      <app-aqi-chart [pollutantAqi]="pollutantAqi()" [maxValues]="maxValues()" />
+    }
     @if (meta(); as m) {
       <p class="last-updated" [title]="m.generated_at | date: 'MM/dd/yyyy HH:mm'">
         Last updated {{ refreshedLabel() }}

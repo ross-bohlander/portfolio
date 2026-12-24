@@ -1,11 +1,17 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { combineLatest, map } from 'rxjs';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 
 import { SquadData } from '../../../shared/services/squad-data';
-import { ComplianceTier, ComplianceViolationWithTier } from '../../../shared/models/squad-data.model';
+import {
+  AgeDistributionRow,
+  AttributeRow,
+  ComplianceTier,
+  ComplianceViolationWithTier,
+  NationalityRow,
+} from '../../../shared/models/squad-data.model';
+import { toLoadable } from '../../../shared/utils/loadable';
 import { NationalityChart } from './nationality-chart/nationality-chart';
 import { AgeDistributionChart } from './age-distribution-chart/age-distribution-chart';
 import { AttributeTrendChart } from './attribute-trend-chart/attribute-trend-chart';
@@ -29,25 +35,39 @@ const TIERS: ComplianceTier[] = ['over_30', 'over_32', 'over_34'];
 export class SquadDashboard {
   private readonly squadData = inject(SquadData);
 
-  protected readonly nationalities = toSignal(this.squadData.getNationalities(), { initialValue: [] });
-  protected readonly nationalitiesFirstTeam = toSignal(this.squadData.getNationalities(true), { initialValue: [] });
+  private readonly nationalities = toLoadable(this.squadData.getNationalities(), [] as NationalityRow[]);
+  private readonly nationalitiesFirstTeam = toLoadable(this.squadData.getNationalities(true), [] as NationalityRow[]);
 
   protected readonly showFirstTeamOnly = signal(false);
   protected readonly activeNationalities = computed(() =>
-    this.showFirstTeamOnly() ? this.nationalitiesFirstTeam() : this.nationalities()
+    (this.showFirstTeamOnly() ? this.nationalitiesFirstTeam() : this.nationalities()).value
   );
 
-  protected readonly ageDistribution = toSignal(this.squadData.getAgeDistribution(), { initialValue: [] });
-  protected readonly ageDistributionFirstTeam = toSignal(this.squadData.getAgeDistribution(true), { initialValue: [] });
+  private readonly ageData = toLoadable(this.squadData.getAgeDistribution(), [] as AgeDistributionRow[]);
+  private readonly ageFirstTeamData = toLoadable(this.squadData.getAgeDistribution(true), [] as AgeDistributionRow[]);
+  protected readonly ageDistribution = computed(() => this.ageData().value);
+  protected readonly ageDistributionFirstTeam = computed(() => this.ageFirstTeamData().value);
 
-  protected readonly attributes = toSignal(this.squadData.getAttributes(), { initialValue: [] });
+  private readonly attributeData = toLoadable(this.squadData.getAttributes(), [] as AttributeRow[]);
+  protected readonly attributes = computed(() => this.attributeData().value);
 
-  protected readonly complianceViolations = toSignal(
+  protected readonly compliance = toLoadable(
     combineLatest(TIERS.map((tier) =>
       this.squadData.getComplianceViolations(tier).pipe(
         map((rows): ComplianceViolationWithTier[] => rows.map((row) => ({ ...row, tier })))
       )
     )).pipe(map((rowsByTier) => rowsByTier.flat())),
-    { initialValue: [] as ComplianceViolationWithTier[] }
+    [] as ComplianceViolationWithTier[]
+  );
+
+  protected readonly failed = computed(() =>
+    [
+      this.nationalities(),
+      this.nationalitiesFirstTeam(),
+      this.ageData(),
+      this.ageFirstTeamData(),
+      this.attributeData(),
+      this.compliance(),
+    ].some((data) => data.status === 'error')
   );
 }

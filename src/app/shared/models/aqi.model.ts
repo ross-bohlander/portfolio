@@ -24,4 +24,6 @@ export interface PollutantGuidance {
 
 export interface AqiMeta {
   generated_at: string;
+  // Calendar day the readings cover (YYYY-MM-DD, station-local). Absent in older exports.
+  reading_date?: string;
 }

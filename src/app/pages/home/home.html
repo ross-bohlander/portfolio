@@ -24,7 +24,7 @@
         </div>
 
         @if (daily(); as d) {
-          <p class="live-label">Indianapolis AQI today</p>
+          <p class="live-label">{{ readingLabel() }}</p>
           <div class="live-figure">
             <span class="aqi-number">{{ d.max_value }}</span>
             <span
@@ -35,8 +35,10 @@
               {{ categoryLabel() }}
             </span>
           </div>
+        } @else if (loading()) {
+          <p class="live-label">Loading the latest AQI…</p>
         } @else {
-          <p class="live-label">Loading live AQI…</p>
+          <p class="live-label unavailable">The latest AQI reading isn't available right now.</p>
         }
 
         <div class="status-rows">

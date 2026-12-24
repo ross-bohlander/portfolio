@@ -75,6 +75,7 @@ export class AttributeTrendChart {
     const dates = rows.map((row) => new Date(row.loaded_at).toLocaleDateString());
 
     return {
+      aria: { enabled: true },
       title: { text: 'Attribute Progression', left: 'center', textStyle: { fontSize: 13 } },
       tooltip: { trigger: 'axis' },
       legend: {

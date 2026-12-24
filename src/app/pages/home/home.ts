@@ -1,13 +1,14 @@
 import { Component, computed, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 
+import { AqiMeta, DailyAqi } from '../../shared/models/aqi.model';
 import { AqiData } from '../../shared/services/aqi-data';
 import { aqiBandForValue, categoryDisplayLabel } from '../../shared/utils/aqi-colors';
-import { relativeTime } from '../../shared/utils/relative-time';
+import { toLoadable } from '../../shared/utils/loadable';
+import { aqiReadingDate, relativeDayLabel, relativeTime } from '../../shared/utils/relative-time';
 
 @Component({
   selector: 'app-home',
@@ -18,10 +19,17 @@ import { relativeTime } from '../../shared/utils/relative-time';
 export class Home {
   private readonly aqiData = inject(AqiData);
 
-  private readonly dailyAqi = toSignal(this.aqiData.getDailyAqi(), { initialValue: [] });
-  private readonly meta = toSignal(this.aqiData.getMeta(), { initialValue: null });
+  private readonly dailyData = toLoadable(this.aqiData.getDailyAqi(), [] as DailyAqi[]);
+  private readonly metaData = toLoadable<AqiMeta | null>(this.aqiData.getMeta(), null);
+  private readonly meta = computed(() => this.metaData().value);
 
-  protected readonly daily = computed(() => this.dailyAqi()[0] ?? null);
+  protected readonly loading = computed(() => this.dailyData().status === 'loading');
+  protected readonly daily = computed(() => this.dailyData().value[0] ?? null);
+
+  protected readonly readingLabel = computed(() => {
+    const meta = this.meta();
+    return meta ? `Indianapolis AQI, ${relativeDayLabel(aqiReadingDate(meta))}` : 'Indianapolis AQI';
+  });
 
   protected readonly band = computed(() => {
     const daily = this.daily();

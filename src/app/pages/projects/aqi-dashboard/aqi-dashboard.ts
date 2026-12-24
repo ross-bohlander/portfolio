@@ -1,9 +1,10 @@
 import { Component, computed, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 
+import { AqiMeta, DailyAqi, PollutantAqi, PollutantGuidance, PollutantMaxValue } from '../../../shared/models/aqi.model';
 import { AqiData } from '../../../shared/services/aqi-data';
+import { toLoadable } from '../../../shared/utils/loadable';
 import { relativeTime } from '../../../shared/utils/relative-time';
 import { AqiChart } from './aqi-chart/aqi-chart';
 import { AqiSummary } from './aqi-summary/aqi-summary';
@@ -18,14 +19,18 @@ import { AqiActionPanel } from './aqi-action-panel/aqi-action-panel';
 export class AqiDashboard {
   private readonly aqiData = inject(AqiData);
 
-  protected readonly maxValues = toSignal(this.aqiData.getMaxValues(), { initialValue: [] });
-  protected readonly pollutantAqi = toSignal(this.aqiData.getPollutantAqi(), { initialValue: [] });
-  protected readonly dailyAqi = toSignal(this.aqiData.getDailyAqi(), { initialValue: [] });
-  protected readonly pollutantGuidance = toSignal(this.aqiData.getPollutantGuidance(), { initialValue: [] });
-  protected readonly meta = toSignal(this.aqiData.getMeta(), { initialValue: null });
+  private readonly maxValuesData = toLoadable(this.aqiData.getMaxValues(), [] as PollutantMaxValue[]);
+  private readonly pollutantAqiData = toLoadable(this.aqiData.getPollutantAqi(), [] as PollutantAqi[]);
+  private readonly dailyData = toLoadable(this.aqiData.getDailyAqi(), [] as DailyAqi[]);
+  private readonly guidanceData = toLoadable(this.aqiData.getPollutantGuidance(), [] as PollutantGuidance[]);
+  private readonly metaData = toLoadable<AqiMeta | null>(this.aqiData.getMeta(), null);
 
-  protected readonly daily = computed(() => this.dailyAqi()[0] ?? null);
-  protected readonly guidance = computed(() => this.pollutantGuidance()[0] ?? null);
+  protected readonly maxValues = computed(() => this.maxValuesData().value);
+  protected readonly pollutantAqi = computed(() => this.pollutantAqiData().value);
+  protected readonly daily = computed(() => this.dailyData().value[0] ?? null);
+  protected readonly dailyLoading = computed(() => this.dailyData().status === 'loading');
+  protected readonly guidance = computed(() => this.guidanceData().value[0] ?? null);
+  protected readonly meta = computed(() => this.metaData().value);
 
   protected readonly refreshedLabel = computed(() => {
     const meta = this.meta();
