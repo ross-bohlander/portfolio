@@ -1,6 +1,7 @@
 @if (rows().length === 0) {
   <p class="empty-state">No compliance violations in the current squad.</p>
 } @else {
+  <div class="table-scroll">
   <table class="violations">
     <thead>
       <tr>
@@ -21,4 +22,5 @@
       }
     </tbody>
   </table>
+  </div>
 }

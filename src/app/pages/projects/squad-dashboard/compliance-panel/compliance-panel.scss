@@ -3,6 +3,10 @@
   font: var(--mat-sys-title-small);
 }
 
+.table-scroll {
+  overflow-x: auto;
+}
+
 .violations {
   width: 100%;
   border-collapse: collapse;

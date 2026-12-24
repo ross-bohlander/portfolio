@@ -35,3 +35,20 @@ nav[mat-tab-nav-bar] {
     border-bottom: none;
   }
 }
+
+// Four 90px-minimum tabs plus the brand don't fit a phone; left alone they widen every page
+// past the viewport and push Contact off-screen.
+@media (max-width: 600px) {
+  .brand-name {
+    display: none;
+  }
+
+  .toolbar-inner {
+    padding: 0 12px;
+  }
+
+  nav[mat-tab-nav-bar] a {
+    min-width: 0;
+    padding: 0 10px;
+  }
+}
