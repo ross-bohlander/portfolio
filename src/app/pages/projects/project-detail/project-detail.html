@@ -7,6 +7,17 @@
     <p class="eyebrow">Projects</p>
     <h1>{{ p.name }}</h1>
     <p class="summary">{{ p.summary }}</p>
+    <ul class="tag-list" aria-label="Technologies">
+      @for (tag of p.tags; track tag) {
+        <li>{{ tag }}</li>
+      }
+    </ul>
+    @if (p.repoUrl) {
+      <a mat-stroked-button class="repo-link" [href]="p.repoUrl" target="_blank" rel="noopener">
+        <mat-icon>code</mat-icon>
+        View pipeline code
+      </a>
+    }
 
     @switch (p.slug) {
       @case ('openaq-aqi') {
@@ -26,6 +37,7 @@
       <mat-icon>arrow_back</mat-icon>
       Back to projects
     </a>
-    <p>Project not found.</p>
+    <h1>Project not found</h1>
+    <p class="summary">That project doesn't exist or has been renamed.</p>
   </div>
 }

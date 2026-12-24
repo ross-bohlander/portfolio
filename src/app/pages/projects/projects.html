@@ -12,14 +12,19 @@
       @for (project of personalProjects(); track project.slug) {
         <mat-card appearance="outlined" class="project-card">
           <mat-card-content>
-            <h3>{{ project.name }}</h3>
+            <h3><a [routerLink]="['/projects', project.slug]">{{ project.name }}</a></h3>
             <p class="card-summary">{{ project.shortSummary }}</p>
+            <ul class="tag-list" aria-label="Technologies">
+              @for (tag of project.tags; track tag) {
+                <li>{{ tag }}</li>
+              }
+            </ul>
             <div class="card-links">
               @if (project.repoUrl) {
-                <a [href]="project.repoUrl" target="_blank" rel="noopener">Repo</a>
+                <a [href]="project.repoUrl" target="_blank" rel="noopener" [attr.aria-label]="project.name + ' repo'">Repo</a>
               }
               @if (project.liveUrl) {
-                <a [routerLink]="project.liveUrl">Live</a>
+                <a [routerLink]="project.liveUrl" [attr.aria-label]="project.name + ' dashboard'">Dashboard</a>
               }
             </div>
           </mat-card-content>
@@ -38,8 +43,13 @@
       @for (project of professionalProjects(); track project.slug) {
         <mat-card appearance="outlined" class="project-card">
           <mat-card-content>
-            <h3>{{ project.name }}</h3>
+            <h3><a [routerLink]="['/projects', project.slug]">{{ project.name }}</a></h3>
             <p class="card-summary">{{ project.shortSummary }}</p>
+            <ul class="tag-list" aria-label="Technologies">
+              @for (tag of project.tags; track tag) {
+                <li>{{ tag }}</li>
+              }
+            </ul>
           </mat-card-content>
         </mat-card>
       }

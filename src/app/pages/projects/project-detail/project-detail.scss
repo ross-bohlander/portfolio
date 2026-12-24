@@ -27,5 +27,9 @@ h1 {
   font: var(--mat-sys-body-large);
   color: var(--mat-sys-on-surface-variant);
   max-width: 70ch;
-  margin: 0 0 32px;
+  margin: 0 0 16px;
+}
+
+.repo-link {
+  margin-top: 20px;
 }
