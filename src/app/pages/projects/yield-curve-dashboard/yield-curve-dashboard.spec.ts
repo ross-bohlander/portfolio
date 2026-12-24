@@ -18,7 +18,7 @@ describe('YieldCurveDashboard', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
-        provideEchartsCore({ echarts: () => import('echarts') }),
+        provideEchartsCore({ echarts: () => import('../../../shared/charts/echarts') }),
       ],
     }).compileComponents();
 

@@ -21,6 +21,7 @@ export class SpreadChart {
     const rows = [...this.data()].sort((a, b) => a.curve_date.localeCompare(b.curve_date));
 
     return {
+      aria: { enabled: true },
       title: { text: '10Y-2Y / 10Y-3M Term Spread', left: 'center', textStyle: { fontSize: 13 } },
       tooltip: {
         trigger: 'axis',
@@ -39,7 +40,7 @@ export class SpreadChart {
         },
       },
       legend: { bottom: 0 },
-      grid: { left: 50, right: 24, top: 40, bottom: 60 },
+      grid: { left: 50, right: 24, top: 60, bottom: 60 },
       xAxis: { type: 'time' },
       yAxis: { type: 'value', name: 'Spread (pts)' },
       dataZoom: [{ type: 'inside' }, { type: 'slider', height: 18, bottom: 28 }],

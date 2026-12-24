@@ -13,7 +13,7 @@ describe('YieldCurveChart', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [YieldCurveChart],
-      providers: [provideEchartsCore({ echarts: () => import('echarts') })],
+      providers: [provideEchartsCore({ echarts: () => import('../../../../shared/charts/echarts') })],
     }).compileComponents();
 
     fixture = TestBed.createComponent(YieldCurveChart);

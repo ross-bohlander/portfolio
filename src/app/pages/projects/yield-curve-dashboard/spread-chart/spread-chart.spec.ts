@@ -13,7 +13,7 @@ describe('SpreadChart', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [SpreadChart],
-      providers: [provideEchartsCore({ echarts: () => import('echarts') })],
+      providers: [provideEchartsCore({ echarts: () => import('../../../../shared/charts/echarts') })],
     }).compileComponents();
 
     fixture = TestBed.createComponent(SpreadChart);

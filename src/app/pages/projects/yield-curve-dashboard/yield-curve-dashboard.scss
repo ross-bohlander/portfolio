@@ -20,10 +20,34 @@
   }
 }
 
-.date-label {
-  font: var(--mat-sys-label-large);
-  white-space: nowrap;
-  min-width: 100px;
+.date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font: var(--mat-sys-label-medium);
+  color: var(--mat-sys-on-surface-variant);
+
+  input {
+    font: var(--mat-sys-body-medium);
+    color: var(--mat-sys-on-surface);
+    background: transparent;
+    border: 1px solid var(--mat-sys-outline);
+    border-radius: 4px;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .date-picker {
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    mat-slider {
+      order: 1;
+      flex: 1 0 calc(100% - 16px);
+      margin: 0 8px;
+    }
+  }
 }
 
 .curve-detail h2 {

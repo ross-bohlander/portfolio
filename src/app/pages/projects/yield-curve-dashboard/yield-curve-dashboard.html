@@ -1,13 +1,36 @@
+@if (failed()) {
+  <p class="data-error" role="alert">Some yield curve data couldn't be loaded. Refresh to try again.</p>
+}
+
 <section class="insights">
   <mat-card appearance="outlined" class="chart-card wide">
     <mat-card-content>
       <div class="date-picker">
-        <span class="date-label">{{ selectedIndex() === null ? 'Latest available' : selectedDate() }}</span>
-        <mat-slider [min]="0" [max]="maxIndex()" [step]="1">
-          <input matSliderThumb [value]="sliderIndex()" (valueChange)="setSelectedIndex($event)" />
+        <label class="date-field">
+          <span>Curve date</span>
+          <input
+            #dateInput
+            type="date"
+            [min]="firstDate()"
+            [max]="lastDate()"
+            [value]="displayedDate()"
+            [disabled]="!hasHistory()"
+            (change)="selectDate(dateInput)"
+          />
+        </label>
+        <mat-slider [min]="0" [max]="maxIndex()" [step]="1" [displayWith]="dateAt" [disabled]="!hasHistory()">
+          <input
+            matSliderThumb
+            aria-label="Curve date"
+            [value]="sliderIndex()"
+            (valueChange)="setSelectedIndex($event)"
+          />
         </mat-slider>
+        <button mat-stroked-button type="button" [disabled]="selectedIndex() === null" (click)="showLatest()">
+          Latest
+        </button>
       </div>
-      <app-yield-curve-chart [points]="displayedCurve()" [dateLabel]="selectedIndex() === null ? '' : selectedDate()" />
+      <app-yield-curve-chart [points]="displayedCurve()" [dateLabel]="displayedDate()" />
     </mat-card-content>
   </mat-card>
 

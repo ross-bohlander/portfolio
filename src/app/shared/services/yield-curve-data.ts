@@ -1,7 +1,9 @@
 import { Service, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { map } from 'rxjs';
 
-import { CurvePoint, SpreadRow } from '../models/yield-curve.model';
+import { CurveHistory, CurvePoint, SpreadRow } from '../models/yield-curve.model';
+import { toCurveHistory } from '../utils/curve-history';
 
 const DATA_URL = '/data';
 
@@ -14,7 +16,9 @@ export class YieldCurveData {
   }
 
   getYieldHistory() {
-    return this.http.get<CurvePoint[]>(`${DATA_URL}/mart_yield_history.json`);
+    return this.http
+      .get<CurveHistory | CurvePoint[]>(`${DATA_URL}/mart_yield_history.json`)
+      .pipe(map(toCurveHistory));
   }
 
   getSpread() {

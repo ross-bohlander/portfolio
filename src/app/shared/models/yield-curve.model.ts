@@ -5,6 +5,12 @@ export interface CurvePoint {
   yield_pct: number;
 }
 
+// One entry per date; yields line up with maturities, null where none was published.
+export interface CurveHistory {
+  maturities: { label: string; months: number }[];
+  rows: [date: string, ...yields: (number | null)[]][];
+}
+
 export interface SpreadRow {
   curve_date: string;
   yield_3m: number | null;
