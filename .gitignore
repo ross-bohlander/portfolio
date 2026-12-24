@@ -52,3 +52,6 @@ pipeline/**/__pycache__/
 pipeline/.venv/
 *.key.json
 service-account*.json
+
+# dbt run logs
+logs/
