@@ -1,4 +1,4 @@
-Treasury par-yield-curve ELT pipeline: Python ingestion from Treasury.gov's daily XML feed into BigQuery, dbt-bigquery for staging/marts/tests, and a JSON export consumed by the Angular app's Projects page. Runs daily via `.github/workflows/yield-curve-pipeline.yml`.
+Treasury par-yield-curve ELT pipeline: Python ingestion from Treasury.gov into BigQuery, dbt-bigquery for staging/marts/tests, and a JSON export consumed by the Angular app's Projects page. Runs daily via `.github/workflows/yield-curve-pipeline.yml`.
 
 ## Local setup
 
