@@ -1,6 +1,7 @@
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 import json
 import os
+from zoneinfo import ZoneInfo
 
 from openaq import OpenAQ
 
@@ -47,7 +48,9 @@ data_params  = {
     'so2': 'hours'
 }
 
-today = date.today()
+# The station's calendar day, not the runner's: Actions runs in UTC, so a run delayed past
+# 7-8pm Indianapolis time would otherwise treat the unfinished local day as "yesterday".
+today = datetime.now(ZoneInfo('America/Indiana/Indianapolis')).date()
 yesterday = today - timedelta(days=1)
 
 all_measurements = []
@@ -100,6 +103,14 @@ with OpenAQ(api_key=os.environ["OPENAQ_API_KEY"]) as client:
                 'datetime_to': result['period']['datetimeTo']['utc'],
                 'value': result['value'],
             })
+
+# Request errors above are logged and skipped so one bad sensor doesn't sink the run, but if
+# nothing came back, stop here: exporting would publish empty marts with a fresh timestamp.
+if not all_measurements:
+    raise SystemExit(f"No measurements returned for {yesterday}; keeping the previous export")
+
+with open("openaq_reading_date.json", mode="w", encoding="utf-8") as write_file:
+    json.dump({"reading_date": yesterday.isoformat()}, write_file)
 
 with open("openaq_extract.json", mode="w", encoding="utf-8") as write_file:
     json.dump(all_measurements, write_file, indent=2)

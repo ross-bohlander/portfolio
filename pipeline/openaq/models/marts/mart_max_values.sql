@@ -34,8 +34,8 @@ so2_values as (
 
 -- O3: EPA's daily max 8-hour value is the max of 17 overlapping rolling 8-hour averages,
 -- starting each hour from 7am to 11pm local time (see the ozone data-handling FAQ in the
--- EPA technical assistance doc). period_start_utc - 4 hours converts to America/Indiana/
--- Indianapolis local time (fixed UTC-4/EDT offset).
+-- EPA technical assistance doc). Converted by zone name, not a fixed offset, so the 7am-11pm
+-- window is right in both EST and EDT.
 o3_rolling as (
     select
         parameter,
@@ -60,7 +60,7 @@ o3 as (
         cast(null as double) as alt_value
     from o3_rolling
     where rolling_count = 8 -- only fully-populated 8-hour windows
-    and extract(hour from period_start_utc - interval '4 hours') between 7 and 23
+    and extract(hour from period_start_utc at time zone 'UTC' at time zone 'America/Indiana/Indianapolis') between 7 and 23
     group by parameter
 ),
 

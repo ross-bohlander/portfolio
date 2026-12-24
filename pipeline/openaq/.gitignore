@@ -4,3 +4,4 @@ logs/
 dbt_internal_packages/
 
 *.duckdb
+openaq_reading_date.json

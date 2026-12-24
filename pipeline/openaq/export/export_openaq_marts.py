@@ -42,9 +42,16 @@ try:
 finally:
     conn.close()
 
+# The day the readings cover, written by openaq_ingest.py alongside the extract.
+reading_date = json.loads(
+    (Path(__file__).resolve().parents[1] / "openaq_reading_date.json").read_text(encoding="utf-8")
+)["reading_date"]
+
 meta_path = OUT_DIR / "mart_openaq_meta.json"
 meta_path.write_text(
-    json.dumps({"generated_at": datetime.now(timezone.utc).isoformat()}, indent=2),
+    json.dumps(
+        {"generated_at": datetime.now(timezone.utc).isoformat(), "reading_date": reading_date}, indent=2
+    ),
     encoding="utf-8",
 )
 print(f"Wrote export timestamp -> {meta_path}")
