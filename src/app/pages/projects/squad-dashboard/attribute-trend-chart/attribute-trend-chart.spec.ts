@@ -13,7 +13,7 @@ describe('AttributeTrendChart', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AttributeTrendChart],
-      providers: [provideEchartsCore({ echarts: () => import('echarts') })],
+      providers: [provideEchartsCore({ echarts: () => import('../../../../shared/charts/echarts') })],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AttributeTrendChart);

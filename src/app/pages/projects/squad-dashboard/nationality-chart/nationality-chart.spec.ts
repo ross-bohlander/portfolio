@@ -13,7 +13,7 @@ describe('NationalityChart', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [NationalityChart],
-      providers: [provideEchartsCore({ echarts: () => import('echarts') })],
+      providers: [provideEchartsCore({ echarts: () => import('../../../../shared/charts/echarts') })],
     }).compileComponents();
 
     fixture = TestBed.createComponent(NationalityChart);

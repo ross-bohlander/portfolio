@@ -13,7 +13,7 @@ describe('AgeDistributionChart', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AgeDistributionChart],
-      providers: [provideEchartsCore({ echarts: () => import('echarts') })],
+      providers: [provideEchartsCore({ echarts: () => import('../../../../shared/charts/echarts') })],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AgeDistributionChart);

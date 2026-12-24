@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 
+import { projectTitle } from './shared/utils/page-title';
+
 export const routes: Routes = [
   {
     path: '',
@@ -14,7 +16,7 @@ export const routes: Routes = [
   },
   {
     path: 'projects/:slug',
-    title: 'Project',
+    title: projectTitle,
     loadComponent: () => import('./pages/projects/project-detail/project-detail').then((m) => m.ProjectDetail),
   },
   {
