@@ -1,7 +1,7 @@
 [
   {
     "parameter": "pm10",
-    "max_value": 18.0,
+    "max_value": 12.0,
     "alt_value": null
   },
   {
@@ -11,17 +11,17 @@
   },
   {
     "parameter": "no2",
-    "max_value": 29.0,
+    "max_value": 20.0,
     "alt_value": null
   },
   {
     "parameter": "so2",
-    "max_value": 1.0,
+    "max_value": 0.0,
     "alt_value": 0.0
   },
   {
     "parameter": "o3",
-    "max_value": 0.029,
+    "max_value": 0.026,
     "alt_value": null
   }
 ]
